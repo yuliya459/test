@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Тест «Где вы теряете клиентов и деньги?» — Юлия Лазорик</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #f5f5f3;
+    color: #111111;
+    overflow-x: hidden;
+}
+
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --red: #d71920;
+    --light: #f5f5f3;
+    --gray: #666666;
+    --line: #dededb;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    color: white;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: hideLoader 1.4s forwards;
+}
+
+.loader span {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@keyframes hideLoader {
+    0%, 70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container {
+    width: min(760px, 100%);
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.header {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header:before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: var(--red);
+    border-radius: 50%;
+    right: -250px;
+    top: 40px;
+    opacity: .95;
+    animation: float 7s ease-in-out infinite;
+}
+
+.header:after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 2px solid var(--black);
+    right: 30px;
+    bottom: 80px;
+    transform: rotate(18deg);
+    animation: rotateBox 10s linear infinite;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+@keyframes rotateBox {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.kicker {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.kicker:before {
+    content: "";
+    width: 35px;
+    height: 3px;
+    background: var(--red);
+}
+
+h1 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(48px, 11vw, 92px);
+    line-height: .9;
+    letter-spacing: -5px;
+    margin: 0 0 30px;
+    max-width: 700px;
+}
+
+h1 span {
+    color: var(--red);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    font-size: 21px;
+    line-height: 1.45;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.free-badge {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    width: fit-content;
+    background: var(--red);
+    color: white;
+    padding: 10px 16px;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    transform: rotate(-2deg);
+    box-shadow: 8px 8px 0 var(--black);
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    background: var(--black);
+    color: white;
+    padding: 38px;
+    border-radius: 28px;
+    margin: 40px 0 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro:after {
+    content: "CONTENT";
+    position: absolute;
+    right: -30px;
+    bottom: -35px;
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(255,255,255,.04);
+}
+
+.intro h2 {
+    margin: 0 0 18px;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.intro p {
+    margin: 0;
+    color: #d8d8d8;
+    line-height: 1.6;
+    font-size: 17px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   START
+========================= */
+
+.start-wrap {
+    text-align: center;
+    margin: 40px 0 100px;
+}
+
+.primary-btn {
+    border: none;
+    background: var(--red);
+    color: white;
+    padding: 20px 28px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+    box-shadow: 7px 7px 0 var(--black);
+}
+
+.primary-btn:hover {
+    transform: translate(4px,4px);
+    box-shadow: 3px 3px 0 var(--black);
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz {
+    display: none;
+    scroll-margin-top: 15px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f5f5f3;
+    padding: 14px 0;
+}
+
+.progress-number {
+    font-weight: 800;
+    font-size: 14px;
+}
+
+#percent {
+    font-weight: 800;
+    color: var(--red);
+}
+
+.progress-line {
+    width: 100%;
+    height: 5px;
+    background: #ddd;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--red);
+    transition: width .5s ease;
+}
+
+.question {
+    display: none;
+    animation: questionIn .45s ease;
+    scroll-margin-top: 85px;
+    min-height: 70vh;
+}
+
+.question.active {
+    display: block;
+}
+
+@keyframes questionIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-tag {
+    color: var(--red);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.question h2 {
+    font-size: clamp(30px, 7vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 0 0 35px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 60px;
+}
+
+.answer {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid #d5d5d2;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: .25s ease;
+    position: relative;
+}
+
+.answer:hover {
+    border-color: var(--black);
+    transform: translateX(6px);
+}
+
+.answer.selected {
+    background: var(--black);
+    color: white;
+    border-color: var(--black);
+}
+
+.answer.selected:after {
+    content: "✓";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--red);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+    display: none;
+    animation: questionIn .6s ease;
+    scroll-margin-top: 20px;
+}
+
+.result-label {
+    display: inline-block;
+    color: white;
+    background: var(--red);
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.result h2 {
+    font-size: clamp(40px, 9vw, 70px);
+    line-height: .95;
+    letter-spacing: -4px;
+    margin: 0 0 25px;
+}
+
+.result-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    border: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.result-card strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.result-list {
+    padding: 0;
+    margin: 25px 0;
+    list-style: none;
+}
+
+.result-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.result-list li:before {
+    content: "—";
+    color: var(--red);
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta {
+    background: var(--black);
+    color: white;
+    border-radius: 28px;
+    padding: 38px;
+    margin-top: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta:before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: var(--red);
+    right: -80px;
+    top: -80px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.cta:after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border: 2px solid white;
+    right: 45px;
+    bottom: -45px;
+    transform: rotate(20deg);
+    opacity: .25;
+}
+
+.cta h3 {
+    position: relative;
+    z-index: 2;
+    font-size: 32px;
+    line-height: 1.1;
+    margin: 0 0 18px;
+}
+
+.cta p {
+    position: relative;
+    z-index: 2;
+    color: #d8d8d8;
+    line-height: 1.6;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.cta-highlight {
+    color: white;
+    font-weight: 800;
+}
+
+.telegram-btn {
+    position: relative;
+    z-index: 2;
+    display: block;
+    text-decoration: none;
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 19px;
+    border-radius: 13px;
+    font-size: 18px;
+    font-weight: 900;
+    transition: .25s ease;
+    box-shadow: 5px 5px 0 white;
+}
+
+.telegram-btn:hover {
+    transform: translate(3px,3px);
+    box-shadow: 2px 2px 0 white;
+}
+
+.free-note {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    margin: 100px 0;
+}
+
+.about h2 {
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.about-intro {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--line);
+}
+
+.about-card b {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.about-card span {
+    color: #666;
+    line-height: 1.5;
+}
+
+/* =========================
+   SOCIALS
+========================= */
+
+.social-title {
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.social-subtitle {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.socials {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0 70px;
+}
+
+.social {
+    text-decoration: none;
+    color: var(--black);
+    border: 1px solid #ccc;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.social:hover {
+    background: var(--black);
+    color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #ddd;
+    padding: 30px 0 60px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.signature {
+    margin-top: 25px;
+    color: var(--black);
+    font-weight: 700;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 54px;
+        letter-spacing: -3px;
+    }
+
+    .hero-text {
+        font-size: 18px;
+    }
+
+    .header:before {
+        width: 250px;
+        height: 250px;
+        right: -160px;
+    }
+
+    .intro,
+    .cta {
+        padding: 27px;
+        border-radius: 22px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question h2 {
+        font-size: 34px;
+    }
+
+    .question {
+        min-height: auto;
+    }
+
+    .answer {
+        padding: 18px;
+        font-size: 16px;
+    }
+
+    .progress-top {
+        padding: 12px 0;
+    }
+
+    .result h2 {
+        letter-spacing: -2px;
+    }
+
+    .cta h3 {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div class="loader">
+    <span>YULIYA / CONTENT</span>
+</div>
+
+<div class="container">
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="header">
+
+    <div class="kicker">
+        Бесплатный тест
+    </div>
+
+    <h1>
+        Где вы<br>
+        теряете <span>клиентов?</span>
+    </h1>
+
+    <p class="hero-text">
+        Ответьте на 8 вопросов и узнайте,
+        на каком этапе ваш контент может терять
+        потенциальных клиентов и деньги.
+    </p>
+
+    <div class="free-badge">
+        8 вопросов · бесплатно
+    </div>
+
+</section>
+
+<!-- =========================
+     INTRO
+========================= -->
+
+<section class="intro">
+
+    <h2>
+        Иногда проблема не в количестве контента.
+    </h2>
+
+    <p>
+        Можно регулярно вести блог, снимать Reels,
+        показывать Stories и даже получать новых подписчиков —
+        но при этом почти не получать заявок.
+
+        <br><br>
+
+        Потому что человек может потеряться на любом этапе:
+        не заметить вас, не понять вашу ценность,
+        не увидеть решение своей проблемы или просто
+        не дойти до покупки.
+
+        <br><br>
+
+        Этот тест поможет определить,
+        где именно может находиться слабое место
+        в вашем контенте.
+    </p>
+
+</section>
+
+<!-- =========================
+     START
+========================= -->
+
+<div class="start-wrap" id="start">
+
+    <button class="primary-btn" onclick="startTest()">
+        Пройти тест →
+    </button>
+
+</div>
+
+<!-- =========================
+     QUIZ
+========================= -->
+
+<section class="quiz" id="quiz">
+
+    <div class="progress-top">
+
+        <div class="progress-number">
+            Вопрос <span id="current">1</span> из 8
+        </div>
+
+        <div id="percent">
+            12%
+        </div>
+
+    </div>
+
+    <div class="progress-line">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <!-- QUESTION 1 -->
+
+    <div class="question active" data-question="1">
+
+        <div class="question-tag">
+            01 / Стратегия
+        </div>
+
+        <h2>
+            Когда вы создаете контент,
+            вы понимаете, какую задачу он должен решить?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(1,3,this)">
+                Да. У каждого материала есть конкретная задача.
+            </button>
+
+            <button class="answer" onclick="answer(1,2,this)">
+                Иногда. Бывает, что понимаю задачу уже в процессе.
+            </button>
+
+            <button class="answer" onclick="answer(1,1,this)">
+                Чаще публикую просто потому, что нужно что-то выложить.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 2 -->
+
+    <div class="question" data-question="2">
+
+        <div class="question-tag">
+            02 / Привлечение
+        </div>
+
+        <h2>
+            Приходят ли к вам новые люди
+            благодаря вашему контенту?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(2,3,this)">
+                Да. Контент регулярно приводит новых людей.
+            </button>
+
+            <button class="answer" onclick="answer(2,2,this)">
+                Иногда приходят, но это происходит нестабильно.
+            </button>
+
+            <button class="answer" onclick="answer(2,1,this)">
+                Почти нет. Новых людей становится мало или вообще не прибавляется.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 3 -->
+
+    <div class="question" data-question="3">
+
+        <div class="question-tag">
+            03 / Первое впечатление
+        </div>
+
+        <h2>
+            Если новый человек впервые зайдет
+            в ваш профиль, он сразу поймет,
+            чем вы можете быть ему полезны?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(3,3,this)">
+                Да. Моя специализация и ценность считываются достаточно быстро.
+            </button>
+
+            <button class="answer" onclick="answer(3,2,this)">
+                Думаю, да, но со стороны я это никогда не проверяла.
+            </button>
+
+            <button class="answer" onclick="answer(3,1,this)">
+                Скорее нет. В профиле много всего, и самой сложно объяснить, о чем он.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 4 -->
+
+    <div class="question" data-question="4">
+
+        <div class="question-tag">
+            04 / Доверие
+        </div>
+
+        <h2>
+            Ваш контент помогает человеку
+            понять, почему вам можно доверять?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(4,3,this)">
+                Да. Я показываю опыт, результаты, процесс и реальные истории клиентов.
+            </button>
+
+            <button class="answer" onclick="answer(4,2,this)">
+                Что-то из этого показываю, но системности нет.
+            </button>
+
+            <button class="answer" onclick="answer(4,1,this)">
+                В основном просто рассказываю о себе и своей жизни.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 5 -->
+
+    <div class="question" data-question="5">
+
+        <div class="question-tag">
+            05 / Ценность
+        </div>
+
+        <h2>
+            Понимает ли человек из вашего контента,
+            зачем ему ваш продукт или услуга?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(5,3,this)">
+                Да. Я регулярно показываю проблемы клиента, решения и результат.
+            </button>
+
+            <button class="answer" onclick="answer(5,2,this)">
+                Иногда. Но чаще просто рассказываю о продукте или услуге.
+            </button>
+
+            <button class="answer" onclick="answer(5,1,this)">
+                Не уверена. Мне сложно объяснять ценность без прямой продажи.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 6 -->
+
+    <div class="question" data-question="6">
+
+        <div class="question-tag">
+            06 / Продажи
+        </div>
+
+        <h2>
+            Понимают ли ваши подписчики,
+            что у вас можно купить?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(6,3,this)">
+                Да. Я регулярно и естественно показываю свои продукты и услуги.
+            </button>
+
+            <button class="answer" onclick="answer(6,2,this)">
+                Думаю, понимают, но продаю я довольно редко.
+            </button>
+
+            <button class="answer" onclick="answer(6,1,this)">
+                Мне сложно продавать. Не хочется навязываться.
+            </button>
+
+            <button class="answer" onclick="answer(6,1,this)">
+                Почти не продаю через контент.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 7 -->
+
+    <div class="question" data-question="7">
+
+        <div class="question-tag">
+            07 / Путь клиента
+        </div>
+
+        <h2>
+            Есть ли у вас понятный путь,
+            по которому человек проходит
+            от знакомства с вами до покупки?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(7,3,this)">
+                Да. Я понимаю, как привлекаю внимание, формирую доверие и подвожу к покупке.
+            </button>
+
+            <button class="answer" onclick="answer(7,2,this)">
+                Частично. Что-то выстроено, а что-то происходит интуитивно.
+            </button>
+
+            <button class="answer" onclick="answer(7,1,this)">
+                Нет. Я просто стараюсь регулярно создавать контент.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUESTION 8 -->
+
+    <div class="question" data-question="8">
+
+        <div class="question-tag">
+            08 / Главное
+        </div>
+
+        <h2>
+            Что сейчас больше всего
+            хочется изменить в своем контенте?
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer" onclick="answer(8,1,this)">
+                Хочу больше заявок и продаж.
+            </button>
+
+            <button class="answer" onclick="answer(8,2,this)">
+                Хочу, чтобы контент начал привлекать новых людей.
+            </button>
+
+            <button class="answer" onclick="answer(8,3,this)">
+                Хочу понятную систему, а не постоянное «что бы сегодня выложить».
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<section class="result" id="result">
+
+    <div class="result-label">
+        Результат теста
+    </div>
+
+    <h2 id="resultTitle">
+        Ваш контент можно усилить.
+    </h2>
+
+    <div class="result-card">
+
+        <strong id="resultStrong">
+            Главная проблема может быть не в самом контенте.
+        </strong>
+
+        <p id="resultText">
+            Иногда контент есть, но между вниманием человека
+            и покупкой остаются незаметные провалы.
+        </p>
+
+    </div>
+
+    <ul class="result-list" id="resultList">
+
+        <li>
+            Контент не всегда работает на конкретную бизнес-задачу.
+        </li>
+
+        <li>
+            Человек может заинтересоваться, но не понять следующий шаг.
+        </li>
+
+        <li>
+            Часть потенциальных клиентов может теряться между знакомством и продажей.
+        </li>
+
+    </ul>
+
+    <!-- =========================
+         CTA
+    ========================= -->
+
+    <div class="cta">
+
+        <h3>
+            Хотите понять,
+            что именно мешает
+            вашему контенту приносить результат?
+        </h3>
+
+        <p>
+
+            Результат теста — это только первая точка.
+
+            <br><br>
+
+            По восьми ответам невозможно увидеть
+            все нюансы именно вашего блога.
+
+            <br><br>
+
+            Поэтому я предлагаю следующий шаг —
+            <span class="cta-highlight">
+                бесплатный персональный разбор контента.
+            </span>
+
+            <br><br>
+
+            На разборе я посмотрю вашу ситуацию глубже:
+            что происходит с привлечением людей,
+            контентом, смыслами, доверием и продажами.
+
+            <br><br>
+
+            Я покажу, где именно сейчас находится
+            ваша точка роста и что стоит изменить
+            в первую очередь.
+
+            <br><br>
+
+            Это не лекция и не абстрактная консультация
+            «про ведение соцсетей».
+
+            <br><br>
+
+            Это разбор именно вашего контента
+            и конкретных действий, которые помогут
+            сделать его сильнее и ближе к продаже.
+
+        </p>
+
+        <a
+            class="telegram-btn"
+            href="https://t.me/yuliya_lazorik?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%AE%D0%BB%D0%B8%D1%8F%21%20%D0%AF%20%D0%BF%D1%80%D0%BE%D1%88%D0%BB%D0%B0%20%D1%82%D0%B5%D1%81%D1%82%20%C2%AB%D0%93%D0%B4%D0%B5%20%D1%8F%20%D1%82%D0%B5%D1%80%D1%8F%D1%8E%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D0%BD%D0%B5%D0%B3%C2%BB%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D0%B0%D1%81%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Получить бесплатный разбор →
+        </a>
+
+        <div class="free-note">
+            Бесплатно · лично со мной · разбор вашего контента
+        </div>
+
+    </div>
+
+    <!-- =========================
+         APPROACH
+    ========================= -->
+
+    <section class="about">
+
+        <h2>
+            Что мы будем
+            смотреть
+        </h2>
+
+        <p class="about-intro">
+
+            Я не буду давать вам универсальный список
+            советов из серии «снимайте больше Reels».
+
+            <br><br>
+
+            На разборе мы посмотрим именно на ваш контент:
+            что уже работает, где человек может теряться
+            и какие изменения способны приблизить его
+            к покупке.
+
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+
+                <b>Привлечение</b>
+
+                <span>
+                    Откуда приходят новые люди
+                    и что происходит после первого знакомства.
+                </span>
+
+            </div>
+
+            <div class="about-card">
+
+                <b>Смыслы</b>
+
+                <span>
+                    Понятно ли человеку,
+                    почему ему нужен именно ваш продукт или услуга.
+                </span>
+
+            </div>
+
+            <div class="about-card">
+
+                <b>Доверие</b>
+
+                <span>
+                    Что в контенте помогает человеку
+                    выбрать вас среди других.
+                </span>
+
+            </div>
+
+            <div class="about-card">
+
+                <b>Продажи</b>
+
+                <span>
+                    Где и как человек приходит
+                    к решению обратиться к вам.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         SOCIALS
+    ========================= -->
+
+    <h3 class="social-title">
+        Хотите сначала посмотреть,
+        кто я и как работаю?
+    </h3>
+
+    <p class="social-subtitle">
+        Загляните в мои соцсети —
+        там больше примеров, наблюдений
+        и моего подхода к контенту.
+    </p>
+
+    <div class="socials">
+
+        <a
+            class="social"
+            href="https://www.instagram.com/yuliya_lazorik/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Instagram →
+        </a>
+
+        <a
+            class="social"
+            href="https://t.me/yuliya_laz"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Telegram-канал →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div>
+        Юлия Лазорик · контент, смыслы и продажи
+    </div>
+
+    <div class="signature">
+        Я вижу истории там, где другие видят обычный день.
+    </div>
+
+</footer>
+
+</div>
+
+<script>
+
+let currentQuestion = 1;
+let totalScore = 0;
+let answering = false;
+
+const totalQuestions = 8;
+
+
+/* =========================
+   START TEST
+========================= */
+
+function startTest() {
+
+    document.getElementById("start").style.display = "none";
+    document.querySelector(".intro").style.display = "none";
+
+    const quiz = document.getElementById("quiz");
+
+    quiz.style.display = "block";
+
+    currentQuestion = 1;
+    totalScore = 0;
+
+    updateProgress();
+
+    setTimeout(() => {
+
+        quiz.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 50);
+}
+
+
+/* =========================
+   ANSWER
+========================= */
+
+function answer(questionNumber, score, button) {
+
+    if (answering) {
+        return;
+    }
+
+    answering = true;
+
+    const question = button.closest(".question");
+
+    const buttons = question.querySelectorAll(".answer");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    totalScore += score;
+
+    setTimeout(() => {
+
+        answering = false;
+
+        if (questionNumber < totalQuestions) {
+
+            question.classList.remove("active");
+
+            currentQuestion = questionNumber + 1;
+
+            const nextQuestion = document.querySelector(
+                `.question[data-question="${currentQuestion}"]`
+            );
+
+            nextQuestion.classList.add("active");
+
+            updateProgress();
+
+            setTimeout(() => {
+
+                nextQuestion.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }, 50);
+
+        } else {
+
+            showResult();
+
+        }
+
+    }, 400);
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+function updateProgress() {
+
+    const percent = Math.round(
+        (currentQuestion / totalQuestions) * 100
+    );
+
+    document.getElementById("current").textContent =
+        currentQuestion;
+
+    document.getElementById("percent").textContent =
+        percent + "%";
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    let title = "";
+    let strong = "";
+    let text = "";
+    let list = [];
+
+
+    /* LOW SCORE */
+
+    if (totalScore <= 13) {
+
+        title =
+            "Вы теряете клиентов еще до продажи.";
+
+        strong =
+            "Контент есть, но путь человека к покупке пока не выстроен.";
+
+        text =
+            "Вы, скорее всего, много делаете для своего блога, но отдельные элементы пока не складываются в систему. Человек может увидеть ваш контент, но не понять ценность, не почувствовать достаточного доверия или просто не дойти до предложения.";
+
+        list = [
+
+            "Контент может выходить регулярно, но не всегда вести человека к конкретному действию.",
+
+            "Новые люди могут не понимать вашу ценность уже на этапе знакомства.",
+
+            "Между интересом к вам и покупкой может оставаться слишком большой разрыв.",
+
+            "Продажа может происходить слишком редко или появляться без достаточного контекста."
+
+        ];
+
+    }
+
+
+    /* MIDDLE SCORE */
+
+    else if (totalScore <= 19) {
+
+        title =
+            "Люди вас замечают. Но часть клиентов теряется по пути.";
+
+        strong =
+            "У вас уже есть рабочие элементы — проблема скорее в связке между ними.";
+
+        text =
+            "Похоже, ваш контент уже способен привлекать внимание и формировать интерес. Но где-то между первым знакомством, доверием и решением купить может теряться часть потенциальных клиентов.";
+
+        list = [
+
+            "Одни форматы могут работать хорошо, а другие не поддерживать путь клиента.",
+
+            "Ценность продукта или услуги может быть понятна не каждому новому человеку.",
+
+            "Продажу можно встроить в контент естественнее и системнее.",
+
+            "Главная точка роста — найти конкретный этап, на котором человек перестает двигаться дальше."
+
+        ];
+
+    }
+
+
+    /* HIGH SCORE */
+
+    else {
+
+        title =
+            "У вас сильная база. Теперь можно искать точки роста.";
+
+        strong =
+            "Ваш контент уже работает как система, но это не значит, что он работает на максимум.";
+
+        text =
+            "Вы хорошо понимаете задачи контента, привлечение и продажи. В вашем случае важнее не переделывать все с нуля, а найти конкретные точки, где можно усилить внимание, доверие и конверсию в обращение.";
+
+        list = [
+
+            "Найти форматы и темы, которые дают лучший отклик.",
+
+            "Усилить переход от привлечения новых людей к дальнейшему прогреву.",
+
+            "Точнее связывать контент с потребностями и решениями клиента.",
+
+            "Найти точки, где даже заинтересованный человек может откладывать решение о покупке."
+
+        ];
+
+    }
+
+
+    document.getElementById("resultTitle").textContent =
+        title;
+
+    document.getElementById("resultStrong").textContent =
+        strong;
+
+    document.getElementById("resultText").textContent =
+        text;
+
+
+    const resultList =
+        document.getElementById("resultList");
+
+    resultList.innerHTML = "";
+
+
+    list.forEach(item => {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent = item;
+
+        resultList.appendChild(li);
+
+    });
+
+
+    setTimeout(() => {
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 100);
+
+}
+
+</script>
+
+</body>
+</html>
